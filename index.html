@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F6E56">
+<title>Aqlli chiroq</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  :root { --bg:#F7F6F2; --card:#fff; --ink:#2C2C2A; --muted:#6B6A65; --line:#E2E0D8;
+          --green:#3B9B4A; --red:#D93A3A; --gray:#878787; --brand:#0F6E56; --amber:#EF9F27; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1A1A19; --card:#262624; --ink:#EDEDEA; --muted:#A3A29C; --line:#3A3936; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:18px 18px 8px; max-width:560px; margin:auto; }
+  h1 { font-size:22px; margin:0; }
+  .pill { font-size:13px; padding:5px 10px; border-radius:20px; background:var(--card); box-shadow:0 0 0 1px var(--line); display:flex; align-items:center; gap:6px; }
+  .dot { width:9px; height:9px; border-radius:50%; background:var(--gray); }
+  main { max-width:560px; margin:auto; padding:8px 18px 40px; }
+  .card { background:var(--card); border-radius:16px; padding:16px; box-shadow:0 0 0 1px var(--line); margin-bottom:12px; }
+  .dev { display:flex; align-items:center; gap:14px; }
+  .bulb { width:52px; height:52px; border-radius:50%; flex:none; display:grid; place-items:center; background:var(--bg); box-shadow:0 0 0 1px var(--line); transition:.3s; }
+  .bulb svg { width:28px; height:28px; }
+  .bulb.on { background:#FAC775; box-shadow:0 0 0 6px rgba(239,159,39,.25), 0 0 24px rgba(239,159,39,.6); }
+  .bulb.err { background:#F7C1C1; }
+  .info { flex:1; min-width:0; }
+  .name { font-weight:600; font-size:17px; line-height:1.3; }
+  .st { font-size:14px; color:var(--muted); margin-top:2px; }
+  .st b { font-weight:600; }
+  button { font:inherit; border:0; border-radius:12px; padding:12px 16px; cursor:pointer; }
+  .tog { min-width:104px; font-weight:600; color:#fff; background:var(--green); }
+  .tog.off { background:#5E5E5E; }
+  .tog:disabled { opacity:.45; cursor:default; }
+  .row { display:flex; gap:10px; }
+  .row button { flex:1; font-weight:600; }
+  .all-on { background:var(--green); color:#fff; }
+  .all-off { background:#5E5E5E; color:#fff; }
+  .ghost { background:transparent; color:var(--muted); box-shadow:0 0 0 1px var(--line); }
+  label { display:block; font-size:14px; color:var(--muted); margin:12px 0 4px; }
+  input { width:100%; font:inherit; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+  .primary { background:var(--brand); color:#fff; width:100%; font-weight:600; margin-top:16px; }
+  .hint { font-size:13px; color:var(--muted); line-height:1.5; }
+  .err-msg { color:var(--red); font-size:14px; margin-top:10px; }
+  .empty { text-align:center; color:var(--muted); padding:28px 12px; }
+  .hidden { display:none; }
+  .toolbar { display:flex; justify-content:space-between; align-items:center; margin:18px 0 8px; }
+  .toolbar h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0; }
+  .chk { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--muted); margin-top:12px; }
+  .chk input { width:auto; }
+  .demo-tag { font-size:12px; background:#FAEEDA; color:#633806; padding:2px 8px; border-radius:10px; margin-left:6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mening uyim</h1>
+  <div class="pill" id="connPill"><span class="dot" id="connDot"></span><span id="connText">Ulanmagan</span></div>
+</header>
+
+<main>
+  <!-- ======================= ASOSIY EKRAN ======================= -->
+  <section id="screenMain" class="hidden">
+    <div class="row" style="margin-bottom:12px">
+      <button class="all-on" id="allOn">Hammasini yoqish</button>
+      <button class="all-off" id="allOff">Hammasini o'chirish</button>
+    </div>
+    <div id="devices"></div>
+    <div class="toolbar">
+      <h2>Sozlamalar</h2>
+      <button class="ghost" id="openSettings">Bulut sozlamalari</button>
+    </div>
+    <p class="hint">Internet yo'q bo'lsa: telefonni qurilmaning <b>"AqlliChiroq"</b> Wi-Fi'siga ulang va brauzerda <b>192.168.4.1</b> ni oching.</p>
+  </section>
+
+  <!-- ======================= SOZLAMALAR ======================= -->
+  <section id="screenSettings" class="hidden">
+    <div class="card">
+      <h2 style="margin:0 0 4px;font-size:18px">Bulutli server (EMQX)</h2>
+      <p class="hint" style="margin:0">Ma'lumotlar faqat shu telefonda saqlanadi.</p>
+      <label for="fHost">Server manzili</label>
+      <input id="fHost" placeholder="xxxxxxxx.ala.eu-central-1.emqxsl.com" autocomplete="off" autocapitalize="off">
+      <label for="fPort">WebSocket porti</label>
+      <input id="fPort" inputmode="numeric" value="8084">
+      <label for="fUser">Login</label>
+      <input id="fUser" placeholder="telefon" autocomplete="username" autocapitalize="off">
+      <label for="fPass">Parol</label>
+      <input id="fPass" type="password" autocomplete="current-password">
+      <label for="fPrefix">Uy prefiksi</label>
+      <input id="fPrefix" value="uy" autocapitalize="off">
+      <div class="chk"><input type="checkbox" id="fDemo"><span>Demo rejimi (qurilmasiz sinab ko'rish)</span></div>
+      <div class="err-msg hidden" id="formErr"></div>
+      <button class="primary" id="saveBtn">Saqlash va ulanish</button>
+      <button class="ghost hidden" id="cancelBtn" style="width:100%;margin-top:8px">Bekor qilish</button>
+    </div>
+  </section>
+</main>
+
+<template id="devTpl">
+  <div class="card dev">
+    <div class="bulb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></div>
+    <div class="info"><div class="name"></div><div class="st"></div></div>
+    <button class="tog">Yoqish</button>
+  </div>
+</template>
+
+<script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
+<script>
+// =====================================================================
+//  SOZLAMALAR: telefonda (localStorage) saqlanadi, kodda parol yo'q
+// =====================================================================
+const KEY = 'aqlliChiroqSozlama';
+function loadCfg() { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; } }
+function saveCfg(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {} }
+
+const $ = id => document.getElementById(id);
+let cfg = loadCfg();
+let client = null;            // MQTT ulanishi
+const devices = {};           // id -> {nomi, holat, onlayn, tok, kutilmoqda}
+
+// =====================================================================
+//  ULANISH HOLATI (yuqoridagi belgi)
+// =====================================================================
+function setConn(text, color) { $('connText').textContent = text; $('connDot').style.background = color; }
+
+// =====================================================================
+//  QURILMALAR RO'YXATINI CHIZISH
+// =====================================================================
+const HOLAT = {
+  YONIQ: { matn: 'Yoniq', rang: 'var(--green)' },
+  OCHIQ: { matn: "O'chiq", rang: 'var(--muted)' },
+  NOSOZ: { matn: 'Nosozlik', rang: 'var(--red)' },
+};
+
+function render() {
+  const box = $('devices');
+  const ids = Object.keys(devices).sort();
+  if (!ids.length) {
+    box.innerHTML = '<div class="card empty">Qurilmalar kutilmoqda…<br><span class="hint">Qurilma yoqilgan va bulutga ulangan bo\'lsa, shu yerda paydo bo\'ladi.</span></div>';
+    return;
+  }
+  box.textContent = '';
+  for (const id of ids) {
+    const d = devices[id];
+    const el = $('devTpl').content.firstElementChild.cloneNode(true);
+    const h = HOLAT[d.holat] || { matn: '—', rang: 'var(--muted)' };
+    el.querySelector('.name').textContent = d.nomi || id;
+    if (d.demo) { const t = document.createElement('span'); t.className = 'demo-tag'; t.textContent = 'demo'; el.querySelector('.name').append(t); }
+    const st = el.querySelector('.st');
+    if (!d.onlayn) st.innerHTML = '<b style="color:var(--gray)">Oflayn</b>';
+    else if (d.kutilmoqda) st.textContent = 'Buyruq yuborildi…';
+    else { st.innerHTML = '<b></b>'; st.firstChild.textContent = h.matn; st.firstChild.style.color = h.rang;
+           if (d.holat === 'NOSOZ') st.append(' — LED yoki simni tekshiring'); }
+    const bulb = el.querySelector('.bulb');
+    bulb.classList.toggle('on', d.onlayn && d.holat === 'YONIQ');
+    bulb.classList.toggle('err', d.onlayn && d.holat === 'NOSOZ');
+    const btn = el.querySelector('.tog');
+    const yoqilgan = d.buyruq === 'YOQ';
+    btn.textContent = yoqilgan ? "O'chirish" : 'Yoqish';
+    btn.classList.toggle('off', yoqilgan);
+    btn.disabled = !d.onlayn || d.kutilmoqda;
+    btn.onclick = () => sendCmd(id, yoqilgan ? 'OCHIR' : 'YOQ');
+    box.append(el);
+  }
+}
+
+function dev(id) { return devices[id] || (devices[id] = { onlayn: false, holat: null, buyruq: null }); }
+
+// =====================================================================
+//  BUYRUQ YUBORISH
+// =====================================================================
+function sendCmd(id, cmd) {
+  const d = dev(id);
+  d.kutilmoqda = true; render();
+  clearTimeout(d.taymer);
+  d.taymer = setTimeout(() => { d.kutilmoqda = false; render(); }, 5000);   // 5 s ichida javob kelmasa
+  if (d.demo) return demoCmd(id, cmd);
+  if (client && client.connected) client.publish(`${cfg.prefix}/${id}/buyruq`, cmd, { qos: 1 });
+}
+
+$('allOn').onclick  = () => Object.keys(devices).forEach(id => devices[id].onlayn && sendCmd(id, 'YOQ'));
+$('allOff').onclick = () => Object.keys(devices).forEach(id => devices[id].onlayn && sendCmd(id, 'OCHIR'));
+
+// =====================================================================
+//  BULUTGA (MQTT) ULANISH
+// =====================================================================
+function connect() {
+  for (const k in devices) delete devices[k];
+  if (client) { client.end(true); client = null; }
+  render();
+
+  if (cfg.demo) { setConn('Demo', 'var(--amber)'); startDemo(); return; }
+  if (typeof mqtt === 'undefined') { setConn('Kutubxona yuklanmadi', 'var(--red)'); return; }
+
+  setConn('Ulanmoqda…', 'var(--amber)');
+  const url = `wss://${cfg.host}:${cfg.port}/mqtt`;
+  client = mqtt.connect(url, {
+    username: cfg.user, password: cfg.pass,
+    clientId: 'telefon-' + Math.random().toString(16).slice(2, 10),
+    reconnectPeriod: 3000, connectTimeout: 10000, clean: true,
+  });
+
+  client.on('connect', () => {
+    setConn('Bulutga ulangan', 'var(--green)');
+    client.subscribe([`${cfg.prefix}/+/info`, `${cfg.prefix}/+/holat`, `${cfg.prefix}/+/onlayn`]);
+  });
+  client.on('reconnect', () => setConn('Qayta ulanmoqda…', 'var(--amber)'));
+  client.on('offline', () => setConn('Internet yo\'q', 'var(--red)'));
+  client.on('error', e => {
+    const m = String(e && e.message || e);
+    setConn(/auth|Not authorized|Bad user/i.test(m) ? 'Login yoki parol xato' : 'Xato', 'var(--red)');
+  });
+  client.on('message', (topic, payload) => {
+    const [, id, tur] = topic.split('/');
+    const text = payload.toString();
+    const d = dev(id);
+    if (tur === 'onlayn') d.onlayn = text === '1';
+    else if (tur === 'info') { try { d.nomi = JSON.parse(text).nomi; } catch {} }
+    else if (tur === 'holat') {
+      try { const j = JSON.parse(text); d.holat = j.holat; d.buyruq = j.buyruq; d.tok = j.tok; } catch {}
+      d.kutilmoqda = false; clearTimeout(d.taymer);
+    }
+    render();
+  });
+}
+
+// =====================================================================
+//  DEMO REJIMI: qurilmasiz sinab ko'rish uchun soxta chiroq
+// =====================================================================
+function startDemo() {
+  Object.assign(dev('demo1'), { demo: true, nomi: "Mehmonxona chirog'i", onlayn: true, holat: 'OCHIQ', buyruq: 'OCHIR' });
+  render();
+}
+function demoCmd(id, cmd) {
+  setTimeout(() => {
+    const d = devices[id]; if (!d) return;
+    d.buyruq = cmd; d.holat = cmd === 'YOQ' ? 'YONIQ' : 'OCHIQ';
+    d.kutilmoqda = false; clearTimeout(d.taymer); render();
+  }, 700);   // bulutdagi kechikishga o'xshatish
+}
+
+// =====================================================================
+//  EKRANLAR VA SOZLAMALAR FORMASI
+// =====================================================================
+function show(name) {
+  $('screenMain').classList.toggle('hidden', name !== 'main');
+  $('screenSettings').classList.toggle('hidden', name !== 'settings');
+}
+function fillForm() {
+  const c = cfg || {};
+  $('fHost').value = c.host || ''; $('fPort').value = c.port || '8084';
+  $('fUser').value = c.user || ''; $('fPass').value = c.pass || '';
+  $('fPrefix').value = c.prefix || 'uy'; $('fDemo').checked = !!c.demo;
+  $('cancelBtn').classList.toggle('hidden', !cfg);
+  $('formErr').classList.add('hidden');
+}
+['fHost', 'fPort', 'fUser', 'fPass', 'fPrefix'].forEach(id => $(id).addEventListener('input', () => $('formErr').classList.add('hidden')));
+
+$('saveBtn').onclick = () => {
+  const c = {
+    host: $('fHost').value.trim().replace(/^wss?:\/\//, '').replace(/[:/].*$/, ''),
+    port: $('fPort').value.trim(), user: $('fUser').value.trim(), pass: $('fPass').value,
+    prefix: $('fPrefix').value.trim() || 'uy', demo: $('fDemo').checked,
+  };
+  const err = !c.demo && (!c.host ? 'Server manzilini kiriting'
+            : !/^\d+$/.test(c.port) ? 'Port faqat raqamlardan iborat bo\'lsin'
+            : !c.user ? 'Loginni kiriting' : !c.pass ? 'Parolni kiriting' : '');
+  if (err) { $('formErr').textContent = err; $('formErr').classList.remove('hidden'); return; }
+  cfg = c; saveCfg(cfg); show('main'); connect();
+};
+$('cancelBtn').onclick = () => show('main');
+$('openSettings').onclick = () => { fillForm(); show('settings'); };
+
+// Ilova ochilganda
+if (cfg) { show('main'); connect(); } else { fillForm(); show('settings'); }
+
+// Oflayn ochilishi uchun (ilova belgisidan)
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

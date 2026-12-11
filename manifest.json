@@ -1,0 +1,12 @@
+{
+  "name": "Aqlli chiroq",
+  "short_name": "Aqlli chiroq",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#0F6E56",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
