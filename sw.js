@@ -1,6 +1,6 @@
 // Ilovaning fayllarini telefonda saqlab qo'yadi: internet sekin bo'lsa ham tez ochiladi.
 // Ilovani yangilaganingizda VERSIYA raqamini oshiring.
-const VERSIYA = 'aqlli-chiroq-v1';
+const VERSIYA = 'aqlli-chiroq-v2';
 const FAYLLAR = ['./', 'index.html', 'manifest.json', 'icon.svg', 'https://unpkg.com/mqtt@5/dist/mqtt.min.js'];
 
 self.addEventListener('install', e => {
