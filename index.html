@@ -3,243 +3,548 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0F6E56">
+<meta name="theme-color" content="#0B0F1A">
 <title>Aqlli chiroq</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
-  :root { --bg:#F7F6F2; --card:#fff; --ink:#2C2C2A; --muted:#6B6A65; --line:#E2E0D8;
-          --green:#3B9B4A; --red:#D93A3A; --gray:#878787; --brand:#0F6E56; --amber:#EF9F27; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#1A1A19; --card:#262624; --ink:#EDEDEA; --muted:#A3A29C; --line:#3A3936; }
+  :root {
+    --bg:#0B0F1A; --ink:#F3F1EA; --muted:#9AA0B4; --faint:#5B6178;
+    --glass:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
+    --amber:#FFB347; --amber2:#FF8A3D; --gold:#FFE3A3;
+    --green:#4ADE80; --red:#FF5A5F; --blue:#6EA8FF;
   }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  header { display:flex; align-items:center; justify-content:space-between; padding:18px 18px 8px; max-width:560px; margin:auto; }
-  h1 { font-size:22px; margin:0; }
-  .pill { font-size:13px; padding:5px 10px; border-radius:20px; background:var(--card); box-shadow:0 0 0 1px var(--line); display:flex; align-items:center; gap:6px; }
-  .dot { width:9px; height:9px; border-radius:50%; background:var(--gray); }
-  main { max-width:560px; margin:auto; padding:8px 18px 40px; }
-  .card { background:var(--card); border-radius:16px; padding:16px; box-shadow:0 0 0 1px var(--line); margin-bottom:12px; }
-  .dev { display:flex; align-items:center; gap:14px; }
-  .bulb { width:52px; height:52px; border-radius:50%; flex:none; display:grid; place-items:center; background:var(--bg); box-shadow:0 0 0 1px var(--line); transition:.3s; }
-  .bulb svg { width:28px; height:28px; }
-  .bulb.on { background:#FAC775; box-shadow:0 0 0 6px rgba(239,159,39,.25), 0 0 24px rgba(239,159,39,.6); }
-  .bulb.err { background:#F7C1C1; }
-  .info { flex:1; min-width:0; }
-  .name { font-weight:600; font-size:17px; line-height:1.3; }
-  .st { font-size:14px; color:var(--muted); margin-top:2px; }
-  .st b { font-weight:600; }
-  button { font:inherit; border:0; border-radius:12px; padding:12px 16px; cursor:pointer; }
-  .tog { min-width:104px; font-weight:600; color:#fff; background:var(--green); }
-  .tog.off { background:#5E5E5E; }
-  .tog:disabled { opacity:.45; cursor:default; }
-  .row { display:flex; gap:10px; }
-  .row button { flex:1; font-weight:600; }
-  .all-on { background:var(--green); color:#fff; }
-  .all-off { background:#5E5E5E; color:#fff; }
-  .ghost { background:transparent; color:var(--muted); box-shadow:0 0 0 1px var(--line); }
-  label { display:block; font-size:14px; color:var(--muted); margin:12px 0 4px; }
-  input { width:100%; font:inherit; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
-  .primary { background:var(--brand); color:#fff; width:100%; font-weight:600; margin-top:16px; }
-  .hint { font-size:13px; color:var(--muted); line-height:1.5; }
-  .err-msg { color:var(--red); font-size:14px; margin-top:10px; }
-  .empty { text-align:center; color:var(--muted); padding:28px 12px; }
-  .hidden { display:none; }
-  .toolbar { display:flex; justify-content:space-between; align-items:center; margin:18px 0 8px; }
-  .toolbar h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0; }
-  .chk { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--muted); margin-top:12px; }
-  .chk input { width:auto; }
-  .demo-tag { font-size:12px; background:#FAEEDA; color:#633806; padding:2px 8px; border-radius:10px; margin-left:6px; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; min-height:100%; }
+  body { background:var(--bg); color:var(--ink); font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overflow-x:hidden; }
+
+  /* ---------- Fon: yulduzlar va iliq nur ---------- */
+  .sky { position:fixed; inset:0; z-index:0; pointer-events:none;
+         background:
+           radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent),
+           radial-gradient(1px 1px at 72% 11%, #fff6 50%, transparent),
+           radial-gradient(1.5px 1.5px at 33% 42%, #fff5 50%, transparent),
+           radial-gradient(1px 1px at 88% 36%, #fff7 50%, transparent),
+           radial-gradient(1px 1px at 52% 7%, #fff5 50%, transparent),
+           radial-gradient(1px 1px at 8% 63%, #fff4 50%, transparent),
+           radial-gradient(1.5px 1.5px at 93% 71%, #fff4 50%, transparent),
+           radial-gradient(120% 70% at 50% -10%, #1B2440 0%, transparent 60%); }
+  .ambient { position:fixed; inset:-20%; z-index:0; pointer-events:none; opacity:0; transition:opacity 1.4s ease;
+             background: radial-gradient(45% 35% at 50% 32%, rgba(255,170,60,.38), transparent 70%); }
+  body.lit .ambient { opacity:1; }
+
+  .wrap { position:relative; z-index:1; max-width:520px; margin:auto; padding: calc(env(safe-area-inset-top) + 18px) 18px 140px; }
+
+  /* ---------- Sarlavha ---------- */
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .hello { font-size:14px; color:var(--muted); letter-spacing:.3px; }
+  h1 { font-size:28px; margin:2px 0 0; font-weight:700; letter-spacing:-.5px; }
+  .chip { display:flex; align-items:center; gap:7px; font-size:12.5px; padding:7px 11px; border-radius:999px;
+          background:var(--glass); border:1px solid var(--line); white-space:nowrap; color:var(--muted); }
+  .chip i { width:8px; height:8px; border-radius:50%; background:var(--faint); box-shadow:0 0 0 3px rgba(255,255,255,.05); }
+  .chip.ok i { background:var(--green); box-shadow:0 0 10px var(--green); }
+  .chip.warn i { background:var(--amber); animation:blink 1s infinite; }
+  .chip.err i { background:var(--red); }
+  @keyframes blink { 50% { opacity:.3; } }
+
+  /* ---------- Umumiy holat ---------- */
+  .summary { margin:22px 0 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .summary b { font-size:15px; font-weight:600; }
+  .summary span { display:block; font-size:13px; color:var(--muted); margin-top:2px; }
+  .pills { display:flex; gap:8px; }
+  .pill { border:1px solid var(--line); background:var(--glass); color:var(--ink); font:inherit; font-size:13px; font-weight:600;
+          padding:9px 13px; border-radius:999px; cursor:pointer; transition:transform .15s, background .2s; }
+  .pill:active { transform:scale(.95); }
+  .pill.on { background:linear-gradient(135deg, var(--amber), var(--amber2)); color:#2A1300; border-color:transparent; }
+
+  /* ---------- Qurilma kartochkasi ---------- */
+  .card { position:relative; background:var(--glass); border:1px solid var(--line); border-radius:28px; padding:22px 20px 18px;
+          margin-bottom:16px; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); overflow:hidden;
+          transition:border-color .6s, background .6s; animation:rise .5s ease both; }
+  @keyframes rise { from { opacity:0; transform:translateY(14px); } }
+  .card.lit { border-color:rgba(255,179,71,.35); background:linear-gradient(180deg, rgba(255,179,71,.10), rgba(255,255,255,.03)); }
+  .card.err { border-color:rgba(255,90,95,.4); }
+  .card.off { opacity:.55; }
+  .card-top { display:flex; justify-content:space-between; align-items:center; }
+  .dname { font-size:17px; font-weight:650; }
+  .demo { font-size:11px; color:#2A1300; background:var(--gold); padding:2px 8px; border-radius:999px; margin-left:8px; vertical-align:2px; }
+  .state { font-size:13px; font-weight:600; padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.06); color:var(--muted); }
+  .state.on { color:#2A1300; background:var(--gold); }
+  .state.err { color:#fff; background:var(--red); }
+
+  /* Katta lampochka */
+  .bulb-btn { display:block; margin:14px auto 6px; width:210px; height:210px; border:0; background:none; padding:0; cursor:pointer; position:relative; }
+  .bulb-btn:disabled { cursor:default; }
+  .bulb-btn:active:not(:disabled) .bulb { transform:scale(.94); }
+  .halo { position:absolute; inset:18px; border-radius:50%; opacity:0; transition:opacity .8s;
+          background:radial-gradient(circle, rgba(255,200,90,.55), rgba(255,150,50,.15) 45%, transparent 70%); }
+  .card.lit .halo { opacity:1; animation:breathe 3.2s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform:scale(1.08); opacity:.8; } }
+  .card.err .halo { opacity:.9; background:radial-gradient(circle, rgba(255,90,95,.35), transparent 65%); animation:none; }
+  .ring { position:absolute; inset:0; transform:rotate(-90deg); }
+  .ring circle { fill:none; stroke-width:5; }
+  .ring .track { stroke:rgba(255,255,255,.07); }
+  .ring .prog { stroke:var(--amber); stroke-linecap:round; transition:stroke-dashoffset 1s linear, opacity .4s; opacity:0; filter:drop-shadow(0 0 6px rgba(255,179,71,.7)); }
+  .has-timer .ring .prog { opacity:1; }
+  .spin { position:absolute; inset:0; border-radius:50%; border:3px solid transparent; border-top-color:var(--blue); opacity:0; }
+  .busy .spin { opacity:1; animation:spin .8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .bulb { position:absolute; left:50%; top:50%; width:118px; height:150px; margin:-80px 0 0 -59px; transition:transform .2s; }
+  .bulb .glass { fill:rgba(255,255,255,.06); stroke:rgba(255,255,255,.35); stroke-width:2; transition:fill .6s, stroke .6s; }
+  .bulb .fil { fill:none; stroke:rgba(255,255,255,.35); stroke-width:2.2; stroke-linecap:round; transition:stroke .6s; }
+  .bulb .base { fill:#3A4057; }
+  .bulb .base2 { fill:#2A2F42; }
+  .card.lit .bulb .glass { fill:url(#gGlow); stroke:#FFD27A; }
+  .card.lit .bulb .fil { stroke:#FFF6D8; }
+  .card.err .bulb .glass { stroke:var(--red); }
+  .hint { text-align:center; font-size:13px; color:var(--muted); min-height:18px; }
+  .hint.err { color:#FF9A9D; }
+  .hint .t { color:var(--gold); font-weight:600; font-variant-numeric:tabular-nums; }
+
+  .card-bottom { display:flex; justify-content:center; gap:10px; margin-top:14px; }
+  .ghost { border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--ink); font:inherit; font-size:13.5px;
+           padding:10px 16px; border-radius:14px; cursor:pointer; display:flex; align-items:center; gap:7px; }
+  .ghost:disabled { opacity:.4; }
+  .ghost svg { width:17px; height:17px; }
+
+  .empty { text-align:center; padding:46px 20px; color:var(--muted); }
+  .empty .bulb-sm { width:64px; opacity:.5; margin-bottom:12px; animation:float 3s ease-in-out infinite; }
+  @keyframes float { 50% { transform:translateY(-8px); } }
+  .foot { display:flex; justify-content:space-between; align-items:center; margin-top:22px; font-size:12.5px; color:var(--faint); gap:12px; }
+  .foot button { flex:none; }
+
+  /* ---------- Mikrofon tugmasi ---------- */
+  .mic-zone { position:fixed; left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + 22px); z-index:5; display:flex; flex-direction:column; align-items:center; pointer-events:none; }
+  .bubble { pointer-events:none; max-width:86%; margin-bottom:14px; padding:10px 16px; border-radius:18px; font-size:14px; text-align:center;
+            background:rgba(20,26,44,.92); border:1px solid var(--line); opacity:0; transform:translateY(8px); transition:.25s; }
+  .bubble.show { opacity:1; transform:none; }
+  .mic { pointer-events:auto; position:relative; width:68px; height:68px; border-radius:50%; border:0; cursor:pointer;
+         background:linear-gradient(135deg, var(--amber), var(--amber2)); color:#2A1300;
+         box-shadow:0 10px 30px rgba(255,138,61,.35), inset 0 1px 0 rgba(255,255,255,.4); }
+  .mic svg { width:28px; height:28px; position:relative; z-index:1; }
+  .mic::before, .mic::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--amber); opacity:0; }
+  .mic.listen::before { animation:ripple 1.4s ease-out infinite; }
+  .mic.listen::after { animation:ripple 1.4s ease-out .7s infinite; }
+  @keyframes ripple { from { transform:scale(1); opacity:.8; } to { transform:scale(2.1); opacity:0; } }
+
+  /* ---------- Pastdan chiqadigan oyna (taymer) ---------- */
+  .sheet-bg { position:fixed; inset:0; z-index:10; background:rgba(0,0,0,.5); opacity:0; pointer-events:none; transition:opacity .25s; }
+  .sheet-bg.show { opacity:1; pointer-events:auto; }
+  .sheet { position:fixed; left:0; right:0; bottom:0; z-index:11; max-width:520px; margin:auto; padding:22px 20px calc(env(safe-area-inset-bottom) + 22px);
+           background:#141A2C; border-radius:26px 26px 0 0; border-top:1px solid var(--line); transform:translateY(105%); transition:transform .3s cubic-bezier(.2,.9,.3,1); }
+  .sheet.show { transform:none; }
+  .sheet h3 { margin:0 0 4px; font-size:18px; }
+  .sheet p { margin:0 0 16px; color:var(--muted); font-size:13.5px; }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .grid button { padding:14px 0; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--ink); font:inherit; font-weight:600; cursor:pointer; }
+  .grid button:active { background:rgba(255,179,71,.2); }
+  .custom { display:flex; gap:10px; margin-top:12px; }
+  .custom input { flex:1; }
+  .danger { width:100%; margin-top:12px; color:#FF9A9D; border-color:rgba(255,90,95,.3); justify-content:center; }
+
+  /* ---------- Sozlamalar ---------- */
+  .form { background:var(--glass); border:1px solid var(--line); border-radius:24px; padding:20px; margin-top:20px; }
+  .form h2 { margin:0 0 2px; font-size:19px; }
+  .form .sub { color:var(--muted); font-size:13px; margin:0 0 6px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:14px 0 6px; }
+  input, select { width:100%; font:inherit; font-size:15px; padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:rgba(0,0,0,.25); color:var(--ink); outline:none; }
+  input:focus, select:focus { border-color:var(--amber); }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .check { display:flex; align-items:center; gap:10px; margin-top:16px; color:var(--muted); font-size:14px; }
+  .check input { width:20px; height:20px; accent-color:var(--amber); }
+  .primary { width:100%; margin-top:18px; padding:15px; border:0; border-radius:16px; font:inherit; font-weight:700; font-size:15.5px; cursor:pointer;
+             background:linear-gradient(135deg, var(--amber), var(--amber2)); color:#2A1300; }
+  .err-msg { color:#FF9A9D; font-size:13.5px; margin-top:10px; }
+  .hidden { display:none !important; }
+  .toast { position:fixed; left:50%; top:calc(env(safe-area-inset-top) + 14px); z-index:20; transform:translate(-50%, -150%); transition:transform .3s;
+           background:#1C2338; border:1px solid var(--line); padding:10px 16px; border-radius:14px; font-size:14px; max-width:90%; text-align:center; }
+  .toast.show { transform:translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
 </style>
 </head>
 <body>
+<div class="sky"></div>
+<div class="ambient"></div>
 
-<header>
-  <h1>Mening uyim</h1>
-  <div class="pill" id="connPill"><span class="dot" id="connDot"></span><span id="connText">Ulanmagan</span></div>
-</header>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <radialGradient id="gGlow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFF8DC"/><stop offset="45%" stop-color="#FFD36E"/><stop offset="100%" stop-color="#FF9F3D"/>
+    </radialGradient>
+  </defs>
+</svg>
 
-<main>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="hello" id="hello">Xush kelibsiz</div>
+      <h1>Mening uyim</h1>
+    </div>
+    <div class="chip" id="conn"><i></i><span id="connText">Ulanmagan</span></div>
+  </header>
+
   <!-- ======================= ASOSIY EKRAN ======================= -->
   <section id="screenMain" class="hidden">
-    <div class="row" style="margin-bottom:12px">
-      <button class="all-on" id="allOn">Hammasini yoqish</button>
-      <button class="all-off" id="allOff">Hammasini o'chirish</button>
+    <div class="summary">
+      <div><b id="sumTitle">Qurilmalar</b><span id="sumSub">—</span></div>
+      <div class="pills">
+        <button class="pill on" id="allOn">Yoqish</button>
+        <button class="pill" id="allOff">O'chirish</button>
+      </div>
     </div>
     <div id="devices"></div>
-    <div class="toolbar">
-      <h2>Sozlamalar</h2>
-      <button class="ghost" id="openSettings">Bulut sozlamalari</button>
+    <div class="foot">
+      <span>Internetsiz: qurilmaning Wi-Fi'siga ulanib, <b>192.168.4.1</b> ni oching</span>
+      <button class="ghost" id="openSettings" aria-label="Sozlamalar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        Sozlamalar
+      </button>
     </div>
-    <p class="hint">Internet yo'q bo'lsa: telefonni qurilmaning <b>"AqlliChiroq"</b> Wi-Fi'siga ulang va brauzerda <b>192.168.4.1</b> ni oching.</p>
   </section>
 
   <!-- ======================= SOZLAMALAR ======================= -->
   <section id="screenSettings" class="hidden">
-    <div class="card">
-      <h2 style="margin:0 0 4px;font-size:18px">Bulutli server (EMQX)</h2>
-      <p class="hint" style="margin:0">Ma'lumotlar faqat shu telefonda saqlanadi.</p>
-      <label for="fHost">Server manzili</label>
-      <input id="fHost" placeholder="xxxxxxxx.ala.eu-central-1.emqxsl.com" autocomplete="off" autocapitalize="off">
-      <label for="fPort">WebSocket porti</label>
-      <input id="fPort" inputmode="numeric" value="8084">
+    <div class="form">
+      <h2>Sozlamalar</h2>
+      <p class="sub">Ma'lumotlar faqat shu telefonda saqlanadi.</p>
+      <label for="fName">Ismingiz (ixtiyoriy)</label>
+      <input id="fName" placeholder="Husan" autocomplete="given-name">
+      <label for="fHost">Server manzili (EMQX)</label>
+      <input id="fHost" placeholder="xxxxxxxx.ala.eu-central-1.emqxsl.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="row2">
+        <div><label for="fPort">WebSocket porti</label><input id="fPort" inputmode="numeric" value="8084"></div>
+        <div><label for="fPrefix">Uy prefiksi</label><input id="fPrefix" value="uy" autocapitalize="off"></div>
+      </div>
       <label for="fUser">Login</label>
       <input id="fUser" placeholder="telefon" autocomplete="username" autocapitalize="off">
       <label for="fPass">Parol</label>
       <input id="fPass" type="password" autocomplete="current-password">
-      <label for="fPrefix">Uy prefiksi</label>
-      <input id="fPrefix" value="uy" autocapitalize="off">
-      <div class="chk"><input type="checkbox" id="fDemo"><span>Demo rejimi (qurilmasiz sinab ko'rish)</span></div>
+      <label for="fLang">Ovozli buyruqlar tili</label>
+      <select id="fLang"><option value="uz-UZ">O'zbekcha</option><option value="ru-RU">Русский</option></select>
+      <div class="check"><input type="checkbox" id="fDemo"><span>Demo rejimi (qurilmasiz sinab ko'rish)</span></div>
       <div class="err-msg hidden" id="formErr"></div>
       <button class="primary" id="saveBtn">Saqlash va ulanish</button>
-      <button class="ghost hidden" id="cancelBtn" style="width:100%;margin-top:8px">Bekor qilish</button>
+      <button class="ghost hidden" id="cancelBtn" style="width:100%;justify-content:center;margin-top:10px">Bekor qilish</button>
     </div>
   </section>
-</main>
+</div>
+
+<!-- Mikrofon -->
+<div class="mic-zone hidden" id="micZone">
+  <div class="bubble" id="bubble"></div>
+  <button class="mic" id="mic" aria-label="Ovozli buyruq">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>
+  </button>
+</div>
+
+<!-- Taymer oynasi -->
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-labelledby="sheetTitle">
+  <h3 id="sheetTitle">Taymer</h3>
+  <p id="sheetSub">Chiroq qancha vaqtdan keyin o'chsin?</p>
+  <div class="grid" id="timerGrid">
+    <button data-m="1">1 daq</button><button data-m="5">5 daq</button><button data-m="15">15 daq</button>
+    <button data-m="30">30 daq</button><button data-m="60">1 soat</button><button data-m="120">2 soat</button>
+  </div>
+  <div class="custom">
+    <input id="customMin" inputmode="numeric" placeholder="Daqiqa">
+    <button class="ghost" id="customGo">O'rnatish</button>
+  </div>
+  <div class="err-msg hidden" id="timerErr"></div>
+  <button class="ghost danger" id="timerCancel">Taymerni bekor qilish</button>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <template id="devTpl">
-  <div class="card dev">
-    <div class="bulb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></div>
-    <div class="info"><div class="name"></div><div class="st"></div></div>
-    <button class="tog">Yoqish</button>
+  <div class="card">
+    <div class="card-top"><div class="dname"></div><div class="state"></div></div>
+    <button class="bulb-btn" aria-label="Yoqish yoki o'chirish">
+      <div class="halo"></div>
+      <svg class="ring" viewBox="0 0 210 210"><circle class="track" cx="105" cy="105" r="98"/><circle class="prog" cx="105" cy="105" r="98"/></svg>
+      <div class="spin"></div>
+      <svg class="bulb" viewBox="0 0 118 150">
+        <path class="glass" d="M59 4C30 4 8 26 8 54c0 19 10 32 20 43 6 7 9 13 9 21v4h44v-4c0-8 3-14 9-21 10-11 20-24 20-43C110 26 88 4 59 4z"/>
+        <path class="fil" d="M46 118V86l-7-12M72 118V86l7-12M39 74c6 6 10 6 13 0s7-6 7 0 4 6 7 0 7-6 13 0"/>
+        <rect class="base" x="37" y="122" width="44" height="9" rx="3"/>
+        <rect class="base2" x="39" y="133" width="40" height="8" rx="3"/>
+        <rect class="base" x="47" y="142" width="24" height="7" rx="3"/>
+      </svg>
+    </button>
+    <div class="hint"></div>
+    <div class="card-bottom">
+      <button class="ghost t-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+        <span>Taymer</span>
+      </button>
+    </div>
   </div>
 </template>
 
 <script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
 <script>
 // =====================================================================
-//  SOZLAMALAR: telefonda (localStorage) saqlanadi, kodda parol yo'q
+//  SOZLAMALAR — telefonda saqlanadi (kodda hech qanday parol yo'q)
 // =====================================================================
 const KEY = 'aqlliChiroqSozlama';
-function loadCfg() { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; } }
-function saveCfg(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {} }
-
+const loadCfg = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; } };
+const saveCfg = c => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {} };
 const $ = id => document.getElementById(id);
+const vibr = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch {} };
+
 let cfg = loadCfg();
-let client = null;            // MQTT ulanishi
-const devices = {};           // id -> {nomi, holat, onlayn, tok, kutilmoqda}
+let client = null;
+const devices = {};   // id -> holat ma'lumotlari
+const cards = {};     // id -> kartochka elementi
 
 // =====================================================================
-//  ULANISH HOLATI (yuqoridagi belgi)
+//  KICHIK YORDAMCHILAR
 // =====================================================================
-function setConn(text, color) { $('connText').textContent = text; $('connDot').style.background = color; }
+function greet() {
+  const h = new Date().getHours();
+  const s = h < 5 ? 'Xayrli tun' : h < 11 ? 'Xayrli tong' : h < 17 ? 'Xayrli kun' : h < 22 ? 'Xayrli kech' : 'Xayrli tun';
+  $('hello').textContent = s + (cfg && cfg.name ? ', ' + cfg.name : '') + ' 👋';
+}
+function setConn(text, kind) { $('connText').textContent = text; $('conn').className = 'chip ' + (kind || ''); }
+let toastT;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+function dev(id) { return devices[id] || (devices[id] = { onlayn:false, holat:null, buyruq:null, taymer:0, taymerAt:0, taymerJami:0 }); }
+function timerLeft(d) { return d.taymer > 0 ? d.taymer - (Date.now() - d.taymerAt) / 1000 : 0; }
 
 // =====================================================================
-//  QURILMALAR RO'YXATINI CHIZISH
+//  KARTOCHKALARNI CHIZISH (har bir qurilma uchun bir marta yaratiladi)
 // =====================================================================
-const HOLAT = {
-  YONIQ: { matn: 'Yoniq', rang: 'var(--green)' },
-  OCHIQ: { matn: "O'chiq", rang: 'var(--muted)' },
-  NOSOZ: { matn: 'Nosozlik', rang: 'var(--red)' },
-};
+const RING = 2 * Math.PI * 98;
 
-function render() {
-  const box = $('devices');
-  const ids = Object.keys(devices).sort();
-  if (!ids.length) {
-    box.innerHTML = '<div class="card empty">Qurilmalar kutilmoqda…<br><span class="hint">Qurilma yoqilgan va bulutga ulangan bo\'lsa, shu yerda paydo bo\'ladi.</span></div>';
-    return;
-  }
-  box.textContent = '';
-  for (const id of ids) {
-    const d = devices[id];
-    const el = $('devTpl').content.firstElementChild.cloneNode(true);
-    const h = HOLAT[d.holat] || { matn: '—', rang: 'var(--muted)' };
-    el.querySelector('.name').textContent = d.nomi || id;
-    if (d.demo) { const t = document.createElement('span'); t.className = 'demo-tag'; t.textContent = 'demo'; el.querySelector('.name').append(t); }
-    const st = el.querySelector('.st');
-    if (!d.onlayn) st.innerHTML = '<b style="color:var(--gray)">Oflayn</b>';
-    else if (d.kutilmoqda) st.textContent = 'Buyruq yuborildi…';
-    else { st.innerHTML = '<b></b>'; st.firstChild.textContent = h.matn; st.firstChild.style.color = h.rang;
-           if (d.holat === 'NOSOZ') st.append(' — LED yoki simni tekshiring'); }
-    const bulb = el.querySelector('.bulb');
-    bulb.classList.toggle('on', d.onlayn && d.holat === 'YONIQ');
-    bulb.classList.toggle('err', d.onlayn && d.holat === 'NOSOZ');
-    const btn = el.querySelector('.tog');
-    const yoqilgan = d.buyruq === 'YOQ';
-    btn.textContent = yoqilgan ? "O'chirish" : 'Yoqish';
-    btn.classList.toggle('off', yoqilgan);
-    btn.disabled = !d.onlayn || d.kutilmoqda;
-    btn.onclick = () => sendCmd(id, yoqilgan ? 'OCHIR' : 'YOQ');
-    box.append(el);
-  }
+function makeCard(id) {
+  const el = $('devTpl').content.firstElementChild.cloneNode(true);
+  el.querySelector('.prog').style.strokeDasharray = RING;
+  el.querySelector('.bulb-btn').onclick = () => { const d = devices[id]; vibr(15); sendCmd(id, d.buyruq === 'YOQ' ? 'OCHIR' : 'YOQ'); };
+  el.querySelector('.t-btn').onclick = () => openTimer(id);
+  $('devices').append(el);
+  return el;
 }
 
-function dev(id) { return devices[id] || (devices[id] = { onlayn: false, holat: null, buyruq: null }); }
+function render() {
+  const ids = Object.keys(devices).sort();
+  const box = $('devices');
+  if (!ids.length) {
+    box.innerHTML = '<div class="card empty"><svg class="bulb-sm" viewBox="0 0 118 150"><path d="M59 4C30 4 8 26 8 54c0 19 10 32 20 43 6 7 9 13 9 21v4h44v-4c0-8 3-14 9-21 10-11 20-24 20-43C110 26 88 4 59 4z" fill="none" stroke="#9AA0B4" stroke-width="4"/></svg><div>Qurilmalar kutilmoqda…</div><div style="font-size:13px;margin-top:6px">Qurilma yoqilib, bulutga ulanganda shu yerda paydo bo\'ladi.</div></div>';
+    for (const k in cards) delete cards[k];
+    updateSummary(); return;
+  }
+  box.querySelector('.empty') && box.querySelector('.empty').remove();
+  let anyLit = false;
+  for (const id of ids) {
+    const d = devices[id];
+    const el = cards[id] || (cards[id] = makeCard(id));
+    const lit = d.onlayn && d.holat === 'YONIQ';
+    const err = d.onlayn && d.holat === 'NOSOZ';
+    const left = timerLeft(d);
+    anyLit = anyLit || lit;
+    el.classList.toggle('lit', lit);
+    el.classList.toggle('err', err);
+    el.classList.toggle('off', !d.onlayn);
+    el.classList.toggle('busy', !!d.kutilmoqda);
+    el.classList.toggle('has-timer', left > 0);
+
+    const nm = el.querySelector('.dname'); nm.textContent = d.nomi || id;
+    if (d.demo) { const b = document.createElement('span'); b.className = 'demo'; b.textContent = 'demo'; nm.append(b); }
+
+    const st = el.querySelector('.state');
+    st.className = 'state' + (lit ? ' on' : err ? ' err' : '');
+    st.textContent = !d.onlayn ? 'Oflayn' : lit ? 'Yoniq' : err ? 'Nosozlik' : "O'chiq";
+
+    const hint = el.querySelector('.hint');
+    hint.className = 'hint' + (err ? ' err' : '');
+    if (!d.onlayn) hint.textContent = 'Qurilma bilan aloqa yo\'q';
+    else if (d.kutilmoqda) hint.textContent = 'Buyruq yuborildi…';
+    else if (err) hint.textContent = d.buyruq === 'YOQ' ? 'Tok o\'tmayapti: LED yoki simni tekshiring' : 'O\'chiq bo\'lsa ham tok bor: tranzistorni tekshiring';
+    else if (left > 0) { hint.innerHTML = '<span class="t"></span> dan keyin o\'chadi'; hint.firstChild.textContent = fmt(left); }
+    else hint.textContent = lit ? 'O\'chirish uchun bosing' : 'Yoqish uchun bosing';
+
+    const prog = el.querySelector('.prog');
+    prog.style.strokeDashoffset = left > 0 && d.taymerJami ? RING * (1 - left / d.taymerJami) : RING;
+
+    el.querySelector('.bulb-btn').disabled = !d.onlayn || !!d.kutilmoqda;
+    el.querySelector('.t-btn').disabled = !d.onlayn;
+    el.querySelector('.t-btn span').textContent = left > 0 ? fmt(left) : 'Taymer';
+  }
+  document.body.classList.toggle('lit', anyLit);
+  updateSummary();
+}
+
+function updateSummary() {
+  const list = Object.values(devices);
+  const on = list.filter(d => d.onlayn && d.holat === 'YONIQ').length;
+  const online = list.filter(d => d.onlayn).length;
+  $('sumTitle').textContent = list.length ? `${list.length} ta qurilma` : 'Qurilmalar';
+  $('sumSub').textContent = !list.length ? 'hali ulanmagan' : on ? `${on} tasi yoniq` : online ? 'hammasi o\'chiq' : 'hammasi oflayn';
+}
+
+// Taymer sanog'i — har soniyada yangilanadi
+setInterval(() => { if (Object.values(devices).some(d => timerLeft(d) > 0)) render(); }, 1000);
 
 // =====================================================================
 //  BUYRUQ YUBORISH
 // =====================================================================
 function sendCmd(id, cmd) {
   const d = dev(id);
-  d.kutilmoqda = true; render();
-  clearTimeout(d.taymer);
-  d.taymer = setTimeout(() => { d.kutilmoqda = false; render(); }, 5000);   // 5 s ichida javob kelmasa
+  if (!d.onlayn) return;
+  if (cmd === 'YOQ' || cmd === 'OCHIR') {
+    d.kutilmoqda = true;
+    clearTimeout(d.kutT);
+    d.kutT = setTimeout(() => { d.kutilmoqda = false; render(); toast('Qurilma javob bermadi'); }, 6000);
+  }
+  if (cmd.startsWith('TAYMER:')) { const s = +cmd.slice(7); d.taymerJami = s; }
+  render();
   if (d.demo) return demoCmd(id, cmd);
   if (client && client.connected) client.publish(`${cfg.prefix}/${id}/buyruq`, cmd, { qos: 1 });
 }
+const allIds = () => Object.keys(devices).filter(id => devices[id].onlayn);
+$('allOn').onclick = () => { vibr(15); allIds().forEach(id => sendCmd(id, 'YOQ')); };
+$('allOff').onclick = () => { vibr(15); allIds().forEach(id => sendCmd(id, 'OCHIR')); };
 
-$('allOn').onclick  = () => Object.keys(devices).forEach(id => devices[id].onlayn && sendCmd(id, 'YOQ'));
-$('allOff').onclick = () => Object.keys(devices).forEach(id => devices[id].onlayn && sendCmd(id, 'OCHIR'));
+// =====================================================================
+//  TAYMER OYNASI
+// =====================================================================
+let timerFor = null;
+function openTimer(id) {
+  timerFor = id; const d = devices[id];
+  $('sheetSub').textContent = (d.nomi || id) + (d.buyruq === 'YOQ' ? ' qancha vaqtdan keyin o\'chsin?' : ' hozir yoqiladi va shu vaqtdan keyin o\'chadi');
+  $('timerCancel').classList.toggle('hidden', !(timerLeft(d) > 0));
+  $('timerErr').classList.add('hidden'); $('customMin').value = '';
+  $('sheetBg').classList.add('show'); $('sheet').classList.add('show');
+}
+function closeTimer() { $('sheetBg').classList.remove('show'); $('sheet').classList.remove('show'); }
+function setTimer(id, minutes) {
+  const d = devices[id]; if (!d) return;
+  if (d.buyruq !== 'YOQ') sendCmd(id, 'YOQ');
+  sendCmd(id, 'TAYMER:' + Math.round(minutes * 60));
+  toast(`⏱ ${d.nomi || id}: ${minutes >= 60 && minutes % 60 === 0 ? minutes / 60 + ' soat' : minutes + ' daqiqa'}dan keyin o'chadi`);
+}
+$('sheetBg').onclick = closeTimer;
+$('timerGrid').onclick = e => { const m = e.target.dataset && e.target.dataset.m; if (!m) return; vibr(12); setTimer(timerFor, +m); closeTimer(); };
+$('customGo').onclick = () => {
+  const v = $('customMin').value.trim();
+  if (!/^\d+$/.test(v) || +v < 1 || +v > 1440) { $('timerErr').textContent = '1 dan 1440 gacha daqiqa kiriting'; $('timerErr').classList.remove('hidden'); return; }
+  setTimer(timerFor, +v); closeTimer();
+};
+$('customMin').oninput = () => $('timerErr').classList.add('hidden');
+$('timerCancel').onclick = () => { sendCmd(timerFor, 'TAYMER:0'); toast('Taymer bekor qilindi'); closeTimer(); };
+
+// =====================================================================
+//  OVOZLI BOSHQARUV
+// =====================================================================
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, listening = false, bubbleT;
+function bubble(text, keep) { const b = $('bubble'); b.textContent = text; b.classList.add('show'); clearTimeout(bubbleT); if (!keep) bubbleT = setTimeout(() => b.classList.remove('show'), 3500); }
+
+// Matndagi sonni topish: raqam yoki so'z ("o'n besh", "пятнадцать", "yarim soat")
+const NUM = { bir:1, ikki:2, uch:3, "to'rt":4, tort:4, besh:5, olti:6, yetti:7, sakkiz:8, "to'qqiz":9, toqqiz:9, "o'n":10, on:10, yigirma:20, "o'ttiz":30, ottiz:30, qirq:40, ellik:50, oltmish:60,
+  один:1, одну:1, одна:1, две:2, два:2, три:3, четыре:4, пять:5, шесть:6, семь:7, восемь:8, девять:9, десять:10, пятнадцать:15, двадцать:20, тридцать:30, сорок:40, пятьдесят:50, шестьдесят:60 };
+function parseDuration(t) {
+  if (/yarim soat|полчаса|пол часа/.test(t)) return 30;
+  let n = 0; const dig = t.match(/\d+/);
+  if (dig) n = +dig[0];
+  else for (const w of t.split(/\s+/)) if (NUM[w] !== undefined) n += NUM[w];
+  if (!n) return 0;
+  if (/soat|час/.test(t)) return n * 60;
+  if (/soniya|секунд/.test(t)) return n / 60;
+  if (/daqiqa|minut|минут/.test(t)) return n;
+  return 0;
+}
+function parseVoice(raw) {
+  const t = raw.toLowerCase().replace(/[‘’ʻʼ`´]/g, "'").replace(/[.,!?]/g, ' ');
+  const off = /(o'?chir|ochir|выключ|погас|отключ|\boff\b)/.test(t);
+  const on = !off && /(yoq|yond|включ|зажг|\bon\b)/.test(t);
+  const mins = /(keyin|so'ng|через|после)/.test(t) ? parseDuration(t) : 0;
+  let targets = allIds();
+  if (!/(hammas|barcha|hamma|все|всё)/.test(t)) {
+    const hit = targets.filter(id => { const w = (devices[id].nomi || id).toLowerCase().split(/\s+/)[0]; return w.length > 2 && t.includes(w.slice(0, Math.max(4, w.length - 2))); });
+    if (hit.length) targets = hit;
+  }
+  return { off, on, mins, targets };
+}
+function runVoice(text) {
+  const p = parseVoice(text);
+  if (!p.targets.length) return bubble('Onlayn qurilma yo\'q');
+  if (p.mins > 0) { p.targets.forEach(id => setTimer(id, p.mins)); return bubble(`✓ «${text}»`); }
+  if (p.off) { p.targets.forEach(id => sendCmd(id, 'OCHIR')); return bubble(`✓ O'chirildi — «${text}»`); }
+  if (p.on) { p.targets.forEach(id => sendCmd(id, 'YOQ')); return bubble(`✓ Yoqildi — «${text}»`); }
+  bubble(`Tushunmadim: «${text}». Masalan: «chiroqni yoq»`);
+}
+$('mic').onclick = () => {
+  vibr(20);
+  if (!SR) return bubble('Bu brauzer ovozni qo\'llamaydi. Chrome\'da oching.');
+  if (listening) { rec && rec.stop(); return; }
+  rec = new SR(); rec.lang = (cfg && cfg.lang) || 'uz-UZ'; rec.interimResults = true; rec.maxAlternatives = 1;
+  let final = '';
+  rec.onstart = () => { listening = true; $('mic').classList.add('listen'); bubble('Eshityapman…', true); };
+  rec.onresult = e => { let s = ''; for (const r of e.results) { s += r[0].transcript; if (r.isFinal) final = s; } bubble(s, true); };
+  rec.onerror = e => bubble(e.error === 'not-allowed' ? 'Mikrofonga ruxsat bering' : e.error === 'no-speech' ? 'Hech narsa eshitilmadi' : 'Ovozni tanib bo\'lmadi (' + e.error + ')');
+  rec.onend = () => { listening = false; $('mic').classList.remove('listen'); if (final) runVoice(final); else if ($('bubble').textContent === 'Eshityapman…') bubble('Hech narsa eshitilmadi'); };
+  try { rec.start(); } catch { bubble('Mikrofonni ishga tushirib bo\'lmadi'); }
+};
 
 // =====================================================================
 //  BULUTGA (MQTT) ULANISH
 // =====================================================================
 function connect() {
   for (const k in devices) delete devices[k];
+  $('devices').textContent = '';
+  for (const k in cards) delete cards[k];
   if (client) { client.end(true); client = null; }
-  render();
+  render(); greet();
+  $('micZone').classList.remove('hidden');
 
-  if (cfg.demo) { setConn('Demo', 'var(--amber)'); startDemo(); return; }
-  if (typeof mqtt === 'undefined') { setConn('Kutubxona yuklanmadi', 'var(--red)'); return; }
+  if (cfg.demo) { setConn('Demo', 'warn'); startDemo(); return; }
+  if (typeof mqtt === 'undefined') { setConn('Internet yo\'q', 'err'); return; }
 
-  setConn('Ulanmoqda…', 'var(--amber)');
-  const url = `wss://${cfg.host}:${cfg.port}/mqtt`;
-  client = mqtt.connect(url, {
-    username: cfg.user, password: cfg.pass,
-    clientId: 'telefon-' + Math.random().toString(16).slice(2, 10),
+  setConn('Ulanmoqda…', 'warn');
+  client = mqtt.connect(`wss://${cfg.host}:${cfg.port}/mqtt`, {
+    username: cfg.user, password: cfg.pass, clientId: 'telefon-' + Math.random().toString(16).slice(2, 10),
     reconnectPeriod: 3000, connectTimeout: 10000, clean: true,
   });
-
-  client.on('connect', () => {
-    setConn('Bulutga ulangan', 'var(--green)');
-    client.subscribe([`${cfg.prefix}/+/info`, `${cfg.prefix}/+/holat`, `${cfg.prefix}/+/onlayn`]);
-  });
-  client.on('reconnect', () => setConn('Qayta ulanmoqda…', 'var(--amber)'));
-  client.on('offline', () => setConn('Internet yo\'q', 'var(--red)'));
-  client.on('error', e => {
-    const m = String(e && e.message || e);
-    setConn(/auth|Not authorized|Bad user/i.test(m) ? 'Login yoki parol xato' : 'Xato', 'var(--red)');
-  });
+  client.on('connect', () => { setConn('Bulutga ulangan', 'ok'); client.subscribe([`${cfg.prefix}/+/info`, `${cfg.prefix}/+/holat`, `${cfg.prefix}/+/onlayn`]); });
+  client.on('reconnect', () => setConn('Qayta ulanmoqda…', 'warn'));
+  client.on('offline', () => setConn('Internet yo\'q', 'err'));
+  client.on('error', e => { const m = String(e && e.message || e); setConn(/auth|authori|bad user/i.test(m) ? 'Login/parol xato' : 'Xato', 'err'); });
   client.on('message', (topic, payload) => {
-    const [, id, tur] = topic.split('/');
-    const text = payload.toString();
-    const d = dev(id);
+    const [, id, tur] = topic.split('/'); const text = payload.toString(); const d = dev(id);
     if (tur === 'onlayn') d.onlayn = text === '1';
     else if (tur === 'info') { try { d.nomi = JSON.parse(text).nomi; } catch {} }
     else if (tur === 'holat') {
-      try { const j = JSON.parse(text); d.holat = j.holat; d.buyruq = j.buyruq; d.tok = j.tok; } catch {}
-      d.kutilmoqda = false; clearTimeout(d.taymer);
+      try {
+        const j = JSON.parse(text); d.holat = j.holat; d.buyruq = j.buyruq; d.tok = j.tok;
+        d.taymer = j.taymer || 0; d.taymerAt = Date.now();
+        if (d.taymer > (d.taymerJami || 0)) d.taymerJami = d.taymer;
+        if (!d.taymer) d.taymerJami = 0;
+      } catch {}
+      d.kutilmoqda = false; clearTimeout(d.kutT);
     }
     render();
   });
 }
 
 // =====================================================================
-//  DEMO REJIMI: qurilmasiz sinab ko'rish uchun soxta chiroq
+//  DEMO REJIMI — qurilmasiz sinash (taymer ham ishlaydi)
 // =====================================================================
 function startDemo() {
-  Object.assign(dev('demo1'), { demo: true, nomi: "Mehmonxona chirog'i", onlayn: true, holat: 'OCHIQ', buyruq: 'OCHIR' });
+  Object.assign(dev('demo1'), { demo:true, nomi:"Mehmonxona chirog'i", onlayn:true, holat:'OCHIQ', buyruq:'OCHIR' });
   render();
 }
 function demoCmd(id, cmd) {
   setTimeout(() => {
     const d = devices[id]; if (!d) return;
-    d.buyruq = cmd; d.holat = cmd === 'YOQ' ? 'YONIQ' : 'OCHIQ';
-    d.kutilmoqda = false; clearTimeout(d.taymer); render();
-  }, 700);   // bulutdagi kechikishga o'xshatish
+    if (cmd === 'YOQ' || cmd === 'OCHIR') { d.buyruq = cmd; d.holat = cmd === 'YOQ' ? 'YONIQ' : 'OCHIQ'; if (cmd === 'OCHIR') { d.taymer = 0; d.taymerJami = 0; } }
+    if (cmd.startsWith('TAYMER:')) { d.taymer = +cmd.slice(7); d.taymerAt = Date.now(); d.taymerJami = d.taymer;
+      clearTimeout(d.demoT); if (d.taymer) d.demoT = setTimeout(() => demoCmd(id, 'OCHIR'), d.taymer * 1000); }
+    d.kutilmoqda = false; clearTimeout(d.kutT); render();
+  }, 600);
 }
 
 // =====================================================================
@@ -248,25 +553,21 @@ function demoCmd(id, cmd) {
 function show(name) {
   $('screenMain').classList.toggle('hidden', name !== 'main');
   $('screenSettings').classList.toggle('hidden', name !== 'settings');
+  $('micZone').classList.toggle('hidden', name !== 'main');
 }
 function fillForm() {
   const c = cfg || {};
-  $('fHost').value = c.host || ''; $('fPort').value = c.port || '8084';
-  $('fUser').value = c.user || ''; $('fPass').value = c.pass || '';
-  $('fPrefix').value = c.prefix || 'uy'; $('fDemo').checked = !!c.demo;
-  $('cancelBtn').classList.toggle('hidden', !cfg);
-  $('formErr').classList.add('hidden');
+  $('fName').value = c.name || ''; $('fHost').value = c.host || ''; $('fPort').value = c.port || '8084';
+  $('fUser').value = c.user || ''; $('fPass').value = c.pass || ''; $('fPrefix').value = c.prefix || 'uy';
+  $('fLang').value = c.lang || 'uz-UZ'; $('fDemo').checked = !!c.demo;
+  $('cancelBtn').classList.toggle('hidden', !cfg); $('formErr').classList.add('hidden');
 }
 ['fHost', 'fPort', 'fUser', 'fPass', 'fPrefix'].forEach(id => $(id).addEventListener('input', () => $('formErr').classList.add('hidden')));
-
 $('saveBtn').onclick = () => {
-  const c = {
-    host: $('fHost').value.trim().replace(/^wss?:\/\//, '').replace(/[:/].*$/, ''),
+  const c = { name: $('fName').value.trim(), host: $('fHost').value.trim().replace(/^wss?:\/\//, '').replace(/[:/].*$/, ''),
     port: $('fPort').value.trim(), user: $('fUser').value.trim(), pass: $('fPass').value,
-    prefix: $('fPrefix').value.trim() || 'uy', demo: $('fDemo').checked,
-  };
-  const err = !c.demo && (!c.host ? 'Server manzilini kiriting'
-            : !/^\d+$/.test(c.port) ? 'Port faqat raqamlardan iborat bo\'lsin'
+    prefix: $('fPrefix').value.trim() || 'uy', lang: $('fLang').value, demo: $('fDemo').checked };
+  const err = !c.demo && (!c.host ? 'Server manzilini kiriting' : !/^\d+$/.test(c.port) ? 'Port faqat raqamlardan iborat bo\'lsin'
             : !c.user ? 'Loginni kiriting' : !c.pass ? 'Parolni kiriting' : '');
   if (err) { $('formErr').textContent = err; $('formErr').classList.remove('hidden'); return; }
   cfg = c; saveCfg(cfg); show('main'); connect();
@@ -274,10 +575,8 @@ $('saveBtn').onclick = () => {
 $('cancelBtn').onclick = () => show('main');
 $('openSettings').onclick = () => { fillForm(); show('settings'); };
 
-// Ilova ochilganda
+greet();
 if (cfg) { show('main'); connect(); } else { fillForm(); show('settings'); }
-
-// Oflayn ochilishi uchun (ilova belgisidan)
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
